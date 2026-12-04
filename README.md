@@ -1,19 +1,47 @@
-# Getting Started
-Install the dependencies and run the project
-```
-npm install
-npm start
-```
+# #VANLIFE — Van Rental & Host Management App
 
-Head over to https://vitejs.dev/ to learn more about configuring vite
-## About Scrimba
+A React and React Router web application for browsing camper vans, filtering by van type, inspecting van details with filter-aware back navigation, managing host listings, and handling error/fallback states.
 
-At Scrimba our goal is to create the best possible coding school at the cost of a gym membership! 💜
-If we succeed with this, it will give anyone who wants to become a software developer a realistic shot at succeeding, regardless of where they live and the size of their wallets 🎉
-The Fullstack Developer Path aims to teach you everything you need to become a Junior Developer, or you could go further with one of our advanced courses 🚀
+## Features & Routing
 
-- [Our courses](https://scrimba.com/courses)
-- [The Frontend Career Path](https://scrimba.com/fullstack-path-c0fullstack)
-- [Become a Scrimba Pro member](https://scrimba.com/pricing)
+* **Public Routes (`Layout`)**: Persistent header (`Header.jsx`) with navigation (`Host`, `About`, `Vans`) and footer (`Footer.jsx`).
+  * `/` (`Home.jsx`): Landing page introducing #VANLIFE and linking to van exploration.
+  * `/about` (`About.jsx`): Overview of the van-life experience and call to action to explore vans.
+  * `/vans` (`Vans.jsx`): Van catalog with query-parameter filtering via `useSearchParams` (`handleFilterChange`), loading state (`Loading...`), and sad-path error handling (`There was an error: {error.message}`).
+  * `/vans/:id` (`VanDetail.jsx`): Individual van detail page using `Link` state (`useLocation().state`) to preserve search/filter context when navigating back.
+  * `*` (`NotFound.jsx`): Catch-all 404 page with navigation back to `/`.
+* **Host Routes (`HostLayout`)**: Nested host routes (`Dashboard.jsx`, `Income.jsx`, `HostVans.jsx`, `Reviews.jsx`, and `HostVanDetail.jsx` with `HostVanInfo.jsx`, `HostVanPricing.jsx`, and `HostVanPhotos.jsx`).
 
-Happy Coding!
+## Project Structure
+
+```text
+├── assets/
+│   └── images/
+│       ├── about-hero.png
+│       └── home-hero.png
+├── components/
+│   ├── Footer.jsx
+│   ├── Header.jsx
+│   ├── HostLayout.jsx
+│   └── Layout.jsx
+├── pages/
+│   ├── Host/
+│   │   ├── Dashboard.jsx
+│   │   ├── HostVanDetail.jsx
+│   │   ├── HostVanInfo.jsx
+│   │   ├── HostVanPhotos.jsx
+│   │   ├── HostVanPricing.jsx
+│   │   ├── HostVans.jsx
+│   │   ├── Income.jsx
+│   │   └── Reviews.jsx
+│   ├── Vans/
+│   │   ├── VanDetail.jsx
+│   │   └── Vans.jsx
+│   ├── About.jsx
+│   ├── Home.jsx
+│   └── NotFound.jsx
+├── api.js
+├── index.css
+├── index.html
+├── index.jsx
+└── server.js
